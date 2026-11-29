@@ -74,6 +74,7 @@ export default class TagSearchPlugin extends Plugin {
       this.addCommand({
         id: feature.id,
         name: feature.name,
+        icon: feature.icon,
         callback: feature.action,
       });
     }
