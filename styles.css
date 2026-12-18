@@ -93,6 +93,26 @@
   font-size: var(--font-ui-smaller);
 }
 
+.modal.tag-search-input-modal .setting-item-info {
+  display: none;
+}
+
+.modal.tag-search-input-modal .setting-item-control {
+  flex: 1 1 auto;
+  flex-wrap: nowrap;
+  width: 100%;
+}
+
+.modal.tag-search-input-modal .setting-item-control input[type='text'] {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+}
+
+.modal.tag-search-input-modal .setting-item-control button {
+  flex: 0 0 auto;
+}
+
 /* Keep the tag prompt above the on-screen keyboard on phones.
    Higher selector specificity overrides Obsidian's modal rules. */
 .modal-container.tag-search-modal-container {
@@ -122,8 +142,4 @@
 .modal-container.tag-search-modal-container .modal.tag-search-input-modal .setting-item {
   padding: 0;
   border: 0;
-}
-
-.modal-container.tag-search-modal-container .modal.tag-search-input-modal .setting-item-control {
-  flex-wrap: nowrap;
 }
