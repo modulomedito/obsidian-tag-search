@@ -1,4 +1,4 @@
-import { App, Modal, Setting, TextComponent } from 'obsidian';
+import { App, Modal } from 'obsidian';
 
 /** nvim's `vim.fn.input()` equivalent: a small centered prompt. */
 export function promptForTags(
@@ -13,7 +13,7 @@ export function promptForTags(
 }
 
 class TagInputModal extends Modal {
-  private input: TextComponent | null = null;
+  private input: HTMLInputElement | null = null;
   private settled = false;
   private modalContainer: HTMLElement | null = null;
 
@@ -36,22 +36,25 @@ class TagInputModal extends Modal {
     }
     this.contentEl.createEl('h2', { text: this.title });
 
-    new Setting(this.contentEl)
-      .addText((text) => {
-        this.input = text;
-        text.setPlaceholder(this.placeholder);
-        text.inputEl.setAttribute('aria-label', 'Tags');
-        text.inputEl.addEventListener('keydown', (event: KeyboardEvent) => {
-          if (event.key === 'Enter') {
-            event.preventDefault();
-            this.submit();
-          }
-        });
-        window.setTimeout(() => text.inputEl.focus(), 0);
-      })
-      .addButton((button) =>
-        button.setButtonText(this.buttonLabel).setCta().onClick(() => this.submit())
-      );
+    const form = this.contentEl.createDiv({ cls: 'tag-search-input-form' });
+    this.input = form.createEl('input', {
+      type: 'text',
+      cls: 'tag-search-input-field',
+      placeholder: this.placeholder,
+      attr: { 'aria-label': 'Tags' },
+    });
+    this.input.addEventListener('keydown', (event: KeyboardEvent) => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        this.submit();
+      }
+    });
+    window.setTimeout(() => this.input?.focus(), 0);
+
+    form
+      .createDiv({ cls: 'tag-search-input-actions' })
+      .createEl('button', { cls: 'mod-cta tag-search-input-submit', text: this.buttonLabel })
+      .addEventListener('click', () => this.submit());
   }
 
   /** Mobile viewports (including keyboard-open visual viewport) need the prompt pinned. */
@@ -67,7 +70,7 @@ class TagInputModal extends Modal {
   }
 
   private submit(): void {
-    this.finish(this.input?.getValue() ?? '');
+    this.finish(this.input?.value ?? '');
     this.close();
   }
 
